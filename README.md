@@ -105,11 +105,3 @@ Atau jalankan langsung dengan format ringkasan skenario:
 ```bash
 vendor/phpunit/phpunit/phpunit --testdox
 ```
-
----
-
-## Dokumentasi Tambahan
-
-- [Diagram ERD (Mermaid)](docs/erd.md)
-- [Diagram Arsitektur MVC (Mermaid)](docs/arsitektur.md)
-- [Tabel Skenario & Hasil Pengujian](docs/pengujian.md)
