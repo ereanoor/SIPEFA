@@ -7,7 +7,7 @@
                 {{ Auth::user()->isPetugas() ? 'Daftar Semua Laporan Fasilitas' : 'Daftar Laporan Saya' }}
             </h2>
             @can('create', Report::class)
-                <a href="{{ route('reports.create') }}" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700">
+                <a href="{{ route('reports.create') }}" class="inline-flex items-center px-4 py-2 bg-[#0b234d] border border-transparent rounded-full font-semibold text-xs text-white uppercase tracking-widest hover:bg-[#153e85] transition">
                     + Buat Laporan Baru
                 </a>
             @endcan
@@ -17,11 +17,14 @@
     <div class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
             {{-- Filter Laporan --}}
-            <div class="bg-white shadow-sm sm:rounded-lg border border-gray-200 p-4 sm:p-6">
+            <div class="bg-white shadow-sm rounded-2xl border border-slate-200 p-4 sm:p-6">
                 <form method="GET" action="{{ route('reports.index') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+                    @if (! empty($filters['search']))
+                        <input type="hidden" name="search" value="{{ $filters['search'] }}" />
+                    @endif
                     <div>
                         <x-input-label for="filter_status" value="Status" />
-                        <select id="filter_status" name="status" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm">
+                        <select id="filter_status" name="status" class="mt-1 block w-full border-slate-300 focus:border-[#0b234d] focus:ring-[#0b234d] rounded-xl shadow-sm text-sm">
                             <option value="">Semua Status</option>
                             @foreach (Report::STATUS_LABELS as $value => $label)
                                 <option value="{{ $value }}" @selected(($filters['status'] ?? '') === $value)>{{ $label }}</option>

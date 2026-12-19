@@ -2,8 +2,8 @@
 
 @php
 $classes = ($active ?? false)
-            ? 'inline-flex items-center px-1 pt-1 border-b-2 border-amber-400 text-sm font-semibold leading-5 text-white focus:outline-none focus:border-amber-300 transition duration-150 ease-in-out'
-            : 'inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium leading-5 text-blue-100 hover:text-white hover:border-blue-300/60 focus:outline-none focus:text-white focus:border-blue-300/60 transition duration-150 ease-in-out';
+            ? 'group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#0b234d] shadow-sm transition duration-150 ease-in-out'
+            : 'group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:text-[#0b234d] hover:bg-slate-100 transition duration-150 ease-in-out';
 @endphp
 
 <a {{ $attributes->merge(['class' => $classes]) }}>

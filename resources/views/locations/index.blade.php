@@ -4,7 +4,7 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 Data Lokasi Fasilitas
             </h2>
-            <a href="{{ route('locations.create') }}" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700">
+            <a href="{{ route('locations.create') }}" class="inline-flex items-center px-4 py-2 bg-[#0b234d] border border-transparent rounded-full font-semibold text-xs text-white uppercase tracking-widest hover:bg-[#153e85] transition">
                 + Tambah Lokasi
             </a>
         </div>
@@ -12,7 +12,7 @@
 
     <div class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="bg-white shadow-sm sm:rounded-lg border border-gray-200 p-4 sm:p-6">
+            <div class="bg-white shadow-sm rounded-2xl border border-slate-200 p-4 sm:p-6">
                 <form method="GET" action="{{ route('locations.index') }}" class="flex flex-col sm:flex-row gap-3">
                     <x-text-input
                         type="text"

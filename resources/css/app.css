@@ -5,3 +5,13 @@
 [x-cloak] {
     display: none !important;
 }
+
+.bg-striped-bar {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        #e2e8f0,
+        #e2e8f0 4px,
+        #f8fafc 4px,
+        #f8fafc 8px
+    );
+}

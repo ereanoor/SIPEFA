@@ -33,6 +33,7 @@ class ReportController extends Controller
 
         $user = $request->user();
         $filters = [
+            'search' => trim((string) $request->query('search', '')),
             'status' => $request->query('status'),
             'priority' => $request->query('priority'),
             'location_id' => $request->query('location_id'),
@@ -42,6 +43,13 @@ class ReportController extends Controller
         $reports = Report::query()
             ->with(['user', 'location'])
             ->when(! $user->isPetugas(), fn ($query) => $query->where('user_id', $user->id))
+            ->when(
+                $filters['search'] !== '',
+                fn ($query) => $query->where(function ($subQuery) use ($filters) {
+                    $subQuery->where('title', 'like', "%{$filters['search']}%")
+                        ->orWhere('description', 'like', "%{$filters['search']}%");
+                })
+            )
             ->when(
                 in_array($filters['status'], Report::STATUSES, true),
                 fn ($query) => $query->where('status', $filters['status'])
