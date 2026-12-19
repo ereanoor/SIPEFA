@@ -4,6 +4,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -31,6 +32,7 @@ Route::middleware('auth')->group(function () {
             ->name('reports.duplicate.mark');
 
         Route::resource('locations', LocationController::class)->except(['show']);
+        Route::resource('users', UserController::class)->except(['show']);
     });
 });
 

@@ -21,9 +21,10 @@ Dibangun untuk Project Akhir mata kuliah **Pemrograman Berbasis Kerangka Kerja**
 - Memperbarui `status`, `prioritas`, dan menambahkan catatan tindak lanjut (otomatis tersimpan ke `report_updates`; status `selesai` dikunci agar tidak mundur).
 - Menandai laporan sebagai **duplikat** dari laporan induk lain (otomatis mengubah status menjadi `ditolak` dengan catatan `"Digabung ke laporan #ID"`).
 - Mengelola data master lokasi gedung dan ruangan (**CRUD `locations`** dengan kombinasi unik `building + room`).
+- Mengelola akun pengguna (**CRUD `users`** untuk menambah, mengubah peran/kata sandi, dan menghapus akun pelapor/petugas).
 
 ### 3. Keamanan & Validasi
-- Otorisasi sisi server berlapis menggunakan middleware `role` (`EnsureUserHasRole`) dan Laravel Policy (`ReportPolicy`, `LocationPolicy`).
+- Otorisasi sisi server berlapis menggunakan middleware `role` (`EnsureUserHasRole`) dan Laravel Policy (`ReportPolicy`, `LocationPolicy`, `UserPolicy`).
 - Validasi terpusat menggunakan **Form Request**, proteksi CSRF, proteksi *mass assignment* (`$fillable`), dan halaman error `403` / `404` kustom.
 
 ---
