@@ -5,7 +5,7 @@
             id="building"
             name="building"
             type="text"
-            class="mt-1 block w-full"
+            class="mt-1.5 block w-full"
             :value="old('building', $location->building ?? '')"
             placeholder="Contoh: Gedung Fakultas Teknik"
             required
@@ -19,7 +19,7 @@
             id="room"
             name="room"
             type="text"
-            class="mt-1 block w-full"
+            class="mt-1.5 block w-full"
             :value="old('room', $location->room ?? '')"
             placeholder="Contoh: Ruang Kuliah 101"
             required
@@ -28,10 +28,10 @@
     </div>
 
     <div class="flex items-center justify-end gap-3 pt-2">
-        <a href="{{ route('locations.index') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-50">
+        <a href="{{ route('locations.index') }}" class="inline-flex items-center px-4 py-2.5 bg-white border border-slate-300 rounded-full font-semibold text-xs text-slate-700 uppercase tracking-widest hover:bg-slate-50 transition">
             Batal
         </a>
-        <x-primary-button>
+        <x-primary-button class="rounded-full px-5 py-2.5">
             {{ $submitLabel ?? 'Simpan' }}
         </x-primary-button>
     </div>

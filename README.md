@@ -89,19 +89,3 @@ Seeder (`UserSeeder`) membuat akun contoh non-pribadi berikut menggunakan kata s
 | `pelapor` | `pelapor3@example.test` | Pelapor demo 3 |
 
 Data awal juga menyertakan **10 lokasi** di lingkungan Fakultas Teknik dan **18 laporan** lintas status/kategori/prioritas, termasuk 2 pasangan aktif yang berpotensi duplikat.
-
----
-
-## Menjalankan Pengujian (PHPUnit)
-
-Pengujian menggunakan `phpunit.xml` dengan SQLite in-memory (`:memory:`) dan trait `RefreshDatabase`:
-
-```bash
-php artisan test
-```
-
-Atau jalankan langsung dengan format ringkasan skenario:
-
-```bash
-vendor/phpunit/phpunit/phpunit --testdox
-```

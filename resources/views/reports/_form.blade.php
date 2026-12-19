@@ -7,12 +7,12 @@
             id="title"
             name="title"
             type="text"
-            class="mt-1 block w-full"
+            class="mt-1.5 block w-full"
             :value="old('title', $report->title ?? '')"
             placeholder="Contoh: AC Ruang Kuliah 101 tidak dingin"
             required
         />
-        <p class="mt-1 text-xs text-gray-500">Minimal 5 karakter, jelaskan masalah secara singkat dan spesifik.</p>
+        <p class="mt-1.5 text-xs text-slate-500">Minimal 5 karakter, jelaskan masalah secara singkat dan spesifik.</p>
         <x-input-error :messages="$errors->get('title')" class="mt-2" />
     </div>
 
@@ -26,7 +26,7 @@
                     x-model="locationId"
                     @change="checkDuplicates()"
                 @endif
-                class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                class="mt-1.5 block w-full border-slate-300 focus:border-[#0b234d] focus:ring-[#0b234d] rounded-xl shadow-sm text-sm"
                 required
             >
                 <option value="">-- Pilih Lokasi --</option>
@@ -48,7 +48,7 @@
                     x-model="category"
                     @change="checkDuplicates()"
                 @endif
-                class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                class="mt-1.5 block w-full border-slate-300 focus:border-[#0b234d] focus:ring-[#0b234d] rounded-xl shadow-sm text-sm"
                 required
             >
                 <option value="">-- Pilih Kategori --</option>
@@ -67,7 +67,7 @@
         <select
             id="priority"
             name="priority"
-            class="mt-1 block w-full sm:max-w-xs border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+            class="mt-1.5 block w-full sm:max-w-xs border-slate-300 focus:border-[#0b234d] focus:ring-[#0b234d] rounded-xl shadow-sm text-sm"
             required
         >
             @foreach (Report::PRIORITY_LABELS as $value => $label)
@@ -85,7 +85,7 @@
             id="description"
             name="description"
             rows="4"
-            class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+            class="mt-1.5 block w-full border-slate-300 focus:border-[#0b234d] focus:ring-[#0b234d] rounded-xl shadow-sm text-sm"
             placeholder="Jelaskan kondisi kerusakan, bagian yang terdampak, atau sejak kapan terjadi (minimal 10 karakter)..."
             required
         >{{ old('description', $report->description ?? '') }}</textarea>
@@ -93,10 +93,10 @@
     </div>
 
     <div @if (! empty($enableDuplicateCheck)) x-show="!serverWarningVisible" @endif class="flex items-center justify-end gap-3 pt-2">
-        <a href="{{ isset($report) ? route('reports.show', $report) : route('reports.index') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-50">
+        <a href="{{ isset($report) ? route('reports.show', $report) : route('reports.index') }}" class="inline-flex items-center px-4 py-2.5 bg-white border border-slate-300 rounded-full font-semibold text-xs text-slate-700 uppercase tracking-widest hover:bg-slate-50 transition">
             Batal
         </a>
-        <x-primary-button>
+        <x-primary-button class="rounded-full px-5 py-2.5">
             {{ $submitLabel ?? 'Kirim Laporan' }}
         </x-primary-button>
     </div>

@@ -5,15 +5,20 @@
 
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Buat Laporan Fasilitas Rusak
-        </h2>
+        <div>
+            <h2 class="font-extrabold text-xl text-slate-900 leading-tight">
+                Buat Laporan Fasilitas Rusak
+            </h2>
+            <p class="mt-0.5 text-xs text-slate-500">
+                Sistem otomatis memeriksa laporan aktif serupa dalam {{ config('sipefa.duplicate_window_days', 7) }} hari terakhir.
+            </p>
+        </div>
     </x-slot>
 
     <div class="py-8">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div
-                class="bg-white overflow-hidden shadow-sm sm:rounded-lg border border-gray-200 p-6"
+                class="bg-white overflow-hidden shadow-sm rounded-2xl border border-slate-200/90 p-6 sm:p-8"
                 x-data="duplicateDetector({
                     endpoint: '{{ route('reports.check-duplicates') }}',
                     initialLocationId: '{{ old('location_id', '') }}',
@@ -34,12 +39,12 @@
                     <div
                         x-cloak
                         x-show="matches.length > 0 && !serverWarningVisible"
-                        class="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"
+                        class="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"
                         role="alert"
                     >
                         <div class="flex items-start justify-between gap-2">
                             <div>
-                                <h3 class="font-semibold text-amber-900">Laporan serupa sudah ada</h3>
+                                <h3 class="font-bold text-amber-900">Laporan serupa sudah ada</h3>
                                 <p class="mt-1 text-xs text-amber-800">
                                     Ditemukan laporan aktif dengan lokasi dan kategori yang sama dalam {{ config('sipefa.duplicate_window_days', 7) }} hari terakhir:
                                 </p>
@@ -49,14 +54,14 @@
 
                         <ul class="mt-3 space-y-2">
                             <template x-for="item in matches" :key="item.id">
-                                <li class="rounded-md bg-white/80 border border-amber-200 px-3 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                                <li class="rounded-xl bg-white/90 border border-amber-200 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
                                     <div>
-                                        <span class="font-medium text-gray-900" x-text="'#' + item.id + ' — ' + item.title"></span>
-                                        <div class="text-xs text-gray-600">
+                                        <span class="font-semibold text-slate-900" x-text="'#' + item.id + ' — ' + item.title"></span>
+                                        <div class="text-xs text-slate-600">
                                             Tanggal: <span x-text="item.created_at"></span>
                                         </div>
                                     </div>
-                                    <span class="inline-flex items-center self-start sm:self-center px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800" x-text="item.status_label"></span>
+                                    <span class="inline-flex items-center self-start sm:self-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800" x-text="item.status_label"></span>
                                 </li>
                             </template>
                         </ul>
@@ -68,7 +73,7 @@
 
                     {{-- Peringatan konfirmasi saat submit bila terdeteksi laporan ganda --}}
                     @if ($hasDuplicateWarning)
-                        <div x-show="serverWarningVisible" class="rounded-lg border-2 border-amber-400 bg-amber-50 p-5 text-sm text-amber-950" role="alert">
+                        <div x-show="serverWarningVisible" class="rounded-2xl border-2 border-amber-400 bg-amber-50 p-5 text-sm text-amber-950" role="alert">
                             <h3 class="text-base font-bold text-amber-900">Laporan serupa sudah ada</h3>
                             <p class="mt-1 text-amber-800">
                                 Sistem menemukan laporan aktif dengan lokasi dan kategori yang sama dalam {{ config('sipefa.duplicate_window_days', 7) }} hari terakhir. Pastikan laporan Anda bukan duplikat sebelum melanjutkan:
@@ -76,12 +81,12 @@
 
                             <ul class="mt-3 space-y-2">
                                 @foreach ($duplicateCandidates as $candidate)
-                                    <li class="rounded-md bg-white border border-amber-200 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                    <li class="rounded-xl bg-white border border-amber-200 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                                         <div>
-                                            <div class="font-semibold text-gray-900">
+                                            <div class="font-semibold text-slate-900">
                                                 #{{ $candidate['id'] }} — {{ $candidate['title'] }}
                                             </div>
-                                            <div class="text-xs text-gray-600">
+                                            <div class="text-xs text-slate-600">
                                                 Tanggal: {{ $candidate['created_at'] }}
                                             </div>
                                         </div>
@@ -93,14 +98,14 @@
                             </ul>
 
                             <div class="mt-5 flex flex-wrap items-center justify-end gap-3">
-                                <a href="{{ route('reports.index') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-50">
+                                <a href="{{ route('reports.index') }}" class="inline-flex items-center px-4 py-2.5 bg-white border border-slate-300 rounded-full font-semibold text-xs text-slate-700 uppercase tracking-widest hover:bg-slate-50 transition">
                                     Batal
                                 </a>
                                 <button
                                     type="submit"
                                     name="force_submit"
                                     value="1"
-                                    class="inline-flex items-center px-4 py-2 bg-amber-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-amber-700"
+                                    class="inline-flex items-center px-5 py-2.5 bg-amber-400 border border-transparent rounded-full font-bold text-xs text-slate-950 uppercase tracking-widest hover:bg-amber-300 transition"
                                 >
                                     Tetap kirim laporan
                                 </button>
