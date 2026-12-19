@@ -23,6 +23,12 @@
                     </a>
                 @endcan
 
+                @if (! Auth::user()->isPetugas() && Route::has('contact-petugas.create'))
+                    <a href="{{ route('contact-petugas.create', ['report_id' => $report->id]) }}" class="inline-flex items-center px-4 py-2 bg-[#0b234d] border border-transparent rounded-full font-bold text-xs text-white uppercase tracking-widest hover:bg-[#153e85] transition">
+                        Hubungi Petugas
+                    </a>
+                @endif
+
                 @can('delete', $report)
                     <form method="POST" action="{{ route('reports.destroy', $report) }}" onsubmit="return confirm('Yakin ingin membatalkan laporan #{{ $report->id }}?');">
                         @csrf

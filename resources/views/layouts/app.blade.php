@@ -64,6 +64,103 @@
                         </div>
 
                         <div class="flex items-center gap-3">
+                            @if (Auth::user()->isPetugas() && Route::has('notifications.index'))
+                                @php
+                                    $initialUnread = Auth::user()->unreadNotifications()->count();
+                                @endphp
+                                <div
+                                    class="relative"
+                                    x-data="{
+                                        open: false,
+                                        unreadCount: {{ $initialUnread }},
+                                        items: [],
+                                        loaded: false,
+                                        async fetchNotifications() {
+                                            try {
+                                                const res = await fetch('{{ route('notifications.unread-count') }}', {
+                                                    headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
+                                                });
+                                                if (res.ok) {
+                                                    const data = await res.json();
+                                                    this.unreadCount = data.unread_count ?? 0;
+                                                    this.items = Array.isArray(data.items) ? data.items : [];
+                                                    this.loaded = true;
+                                                }
+                                            } catch (e) {}
+                                        },
+                                        init() {
+                                            setInterval(() => this.fetchNotifications(), 20000);
+                                        }
+                                    }"
+                                    x-init="init()"
+                                >
+                                    <button
+                                        type="button"
+                                        @click="open = !open; if (open) fetchNotifications();"
+                                        class="relative p-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:text-[#0b234d] hover:border-[#0b234d] transition focus:outline-none"
+                                        aria-label="Notifikasi petugas"
+                                    >
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                                        </svg>
+                                        <span
+                                            x-cloak
+                                            x-show="unreadCount > 0"
+                                            x-text="unreadCount > 99 ? '99+' : unreadCount"
+                                            class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white"
+                                        ></span>
+                                    </button>
+
+                                    <div
+                                        x-cloak
+                                        x-show="open"
+                                        @click.outside="open = false"
+                                        class="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white shadow-xl border border-slate-200 overflow-hidden z-50"
+                                    >
+                                        <div class="px-4 py-3 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                                            <span class="text-sm font-bold text-[#0b234d]">Notifikasi Petugas</span>
+                                            <a href="{{ route('notifications.index') }}" class="text-xs font-semibold text-[#0b234d] hover:underline">
+                                                Lihat Semua
+                                            </a>
+                                        </div>
+                                        <div class="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                                            <template x-if="!loaded">
+                                                <div class="p-4 text-xs text-slate-400 text-center">Memuat notifikasi...</div>
+                                            </template>
+                                            <template x-if="loaded && items.length === 0">
+                                                <div class="p-6 text-xs text-slate-500 text-center">Belum ada notifikasi masuk.</div>
+                                            </template>
+                                            <template x-for="item in items" :key="item.id">
+                                                <a
+                                                    :href="item.action_url || '{{ route('notifications.index') }}'"
+                                                    class="block px-4 py-3 hover:bg-slate-50 transition"
+                                                    :class="item.read ? 'opacity-75' : 'bg-blue-50/40'"
+                                                >
+                                                    <div class="flex items-center justify-between gap-2">
+                                                        <span
+                                                            class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase"
+                                                            :class="{
+                                                                'bg-sky-100 text-sky-800': item.kind === 'laporan_baru',
+                                                                'bg-emerald-100 text-emerald-800': item.kind === 'chat',
+                                                                'bg-amber-100 text-amber-900': item.kind === 'telepon'
+                                                            }"
+                                                            x-text="item.kind === 'laporan_baru' ? 'Laporan Baru' : (item.kind === 'telepon' ? 'Telepon' : 'Chat')"
+                                                        ></span>
+                                                        <span class="text-[11px] text-slate-400" x-text="item.created_at"></span>
+                                                    </div>
+                                                    <div class="mt-1 text-xs font-bold text-slate-900 line-clamp-1" x-text="item.title"></div>
+                                                    <div class="mt-0.5 text-xs text-slate-600 line-clamp-2" x-text="item.message"></div>
+                                                </a>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            @elseif (Route::has('contact-petugas.create'))
+                                <a href="{{ route('contact-petugas.create') }}" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 transition">
+                                    Hubungi Petugas
+                                </a>
+                            @endif
+
                             <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold {{ Auth::user()->isPetugas() ? 'bg-amber-100 text-amber-900 border border-amber-200' : 'bg-blue-50 text-[#0b234d] border border-blue-200' }}">
                                 {{ ucfirst(Auth::user()->role) }}
                             </span>

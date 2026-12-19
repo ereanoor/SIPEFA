@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\ContactPetugasController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LocationController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\UserController;
@@ -25,6 +27,11 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('reports', ReportController::class);
 
+    Route::get('/hubungi-petugas', [ContactPetugasController::class, 'create'])
+        ->name('contact-petugas.create');
+    Route::post('/hubungi-petugas', [ContactPetugasController::class, 'store'])
+        ->name('contact-petugas.store');
+
     Route::middleware('role:petugas')->group(function () {
         Route::patch('/reports/{report}/status', [ReportController::class, 'updateStatus'])
             ->name('reports.status.update');
@@ -33,6 +40,15 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('locations', LocationController::class)->except(['show']);
         Route::resource('users', UserController::class)->except(['show']);
+
+        Route::get('/notifications', [NotificationController::class, 'index'])
+            ->name('notifications.index');
+        Route::get('/notifications/unread-count', [NotificationController::class, 'unreadCount'])
+            ->name('notifications.unread-count');
+        Route::patch('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])
+            ->name('notifications.read-all');
+        Route::patch('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])
+            ->name('notifications.read');
     });
 });
 

@@ -9,6 +9,8 @@ use App\Http\Requests\UpdateReportStatusRequest;
 use App\Models\Location;
 use App\Models\Report;
 use App\Models\ReportUpdate;
+use App\Models\User;
+use App\Notifications\NewReportSubmittedNotification;
 use App\Services\DuplicateReportDetector;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -16,6 +18,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\View\View;
 
 class ReportController extends Controller
@@ -159,6 +162,11 @@ class ReportController extends Controller
 
             return $report;
         });
+
+        $petugasUsers = User::where('role', User::ROLE_PETUGAS)->get();
+        if ($petugasUsers->isNotEmpty()) {
+            Notification::send($petugasUsers, new NewReportSubmittedNotification($report));
+        }
 
         return redirect()
             ->route('reports.show', $report)
