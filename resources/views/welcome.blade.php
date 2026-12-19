@@ -152,16 +152,16 @@
             </div>
         </section>
 
-        {{-- Keunggulan & Visual Kampus --}}
+        {{-- Fungsi Utama Web SIPEFA --}}
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
                     <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#0b234d] flex items-center justify-center font-bold text-lg border border-blue-100">
                         01
                     </div>
-                    <h2 class="mt-4 font-bold text-lg text-slate-900">Tiket Terpantau &amp; Riwayat Jelas</h2>
+                    <h2 class="mt-4 font-bold text-lg text-slate-900">Pusat Pengaduan Fasilitas</h2>
                     <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                        Setiap pengaduan mendapat nomor tiket, prioritas, dan catatan kronologis petugas (<span class="font-medium text-slate-800">report_updates</span>) sehingga progres perbaikan tidak hilang.
+                        Menyediakan wadah resmi bagi mahasiswa dan dosen untuk melaporkan kerusakan fasilitas perkuliahan maupun laboratorium agar tidak tercecer atau hilang.
                     </p>
                 </div>
 
@@ -169,9 +169,9 @@
                     <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-lg border border-amber-100">
                         02
                     </div>
-                    <h2 class="mt-4 font-bold text-lg text-slate-900">Deteksi Laporan Ganda Otomatis</h2>
+                    <h2 class="mt-4 font-bold text-lg text-slate-900">Percepatan Penanganan Petugas</h2>
                     <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                        Saat pelapor memilih gedung/ruangan dan kategori, sistem mengecek tiket aktif dalam 7 hari terakhir dan memberi opsi tinjau atau lanjutkan.
+                        Membantu petugas sarana prasarana memetakan prioritas perbaikan fasilitas kampus, menghindari laporan ganda, serta merespons keluhan lebih cepat.
                     </p>
                 </div>
 
@@ -179,9 +179,9 @@
                     <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-lg border border-emerald-100">
                         03
                     </div>
-                    <h2 class="mt-4 font-bold text-lg text-slate-900">Hak Akses &amp; Validasi Ketat</h2>
+                    <h2 class="mt-4 font-bold text-lg text-slate-900">Transparansi Status Layanan</h2>
                     <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                        Pelapor (mahasiswa &amp; dosen) mengelola tiketnya sendiri; Petugas memverifikasi, menggabungkan tiket duplikat, dan mengelola data lokasi.
+                        Memberikan kepastian informasi dan riwayat perkembangan perbaikan fasilitas secara terbuka agar sivitas akademika dapat memantau hingga tuntas.
                     </p>
                 </div>
             </div>
