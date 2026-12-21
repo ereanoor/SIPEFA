@@ -7,7 +7,7 @@
 ## Slide 1 — Judul & Identitas Kelompok
 - **Judul:** SIPEFA — Sistem Pelaporan Fasilitas Rusak di Gedung Fakultas Teknik Universitas Bengkulu
 - **Mata Kuliah:** Pemrograman Berbasis Kerangka Kerja (PBKK) • Informatika UNIB
-- **Anggota Kelompok & Peran:**
+- **Anggota Kelompok 11 & Peran:**
   - **R. Noor Fikhri (`G1A024075`)** — Backend, Basis Data & Pembuat Sistem
   - **Arya Pratama (`G1A024061`)** — Frontend & Integrasi
   - **M. Arrfiqi Yoga Dinanti (`G1A024085`)** — QA, Pengujian & Dokumentasi

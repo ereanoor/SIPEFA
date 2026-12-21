@@ -15,7 +15,7 @@
 | --- | --- |
 | **Judul Proyek** | Sistem Pelaporan Fasilitas Rusak di Gedung Fakultas Teknik (**SIPEFA**) |
 | **Tema / Bidang** | Kampus — Digitalisasi Pengaduan, Verifikasi, dan Pemeliharaan Fasilitas Fakultas |
-| **Semester / Kelompok** | Semester VII / Kelompok 3 Mahasiswa |
+| **Semester / Kelompok** | Semester VII / Kelompok 11 (3 Mahasiswa) |
 | **Tautan Repository** | `https://github.com/ereanoor/SIPEFA.git` |
 | **Durasi Pengerjaan** | 14 Hari Kerja (Project-Based Learning + Transformative Learning, C6-Creating) |
 | **Prototipe Lokal** | Aplikasi web berbasis **Laravel 11 MVC** (`http://127.0.0.1:8000`) |

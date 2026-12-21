@@ -219,10 +219,10 @@
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
                     <div>
                         <div class="text-xs font-bold uppercase tracking-wider text-amber-600">Tim Pengembang</div>
-                        <h3 class="text-xl font-bold text-[#0b234d]">Kelompok Project Akhir PBKK — Informatika UNIB</h3>
+                        <h3 class="text-xl font-bold text-[#0b234d]">Kelompok 11 Project Akhir PBKK — Informatika UNIB</h3>
                     </div>
                     <span class="inline-flex items-center self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-[#0b234d] border border-blue-100">
-                        Semester VII &bull; Kelompok 3 Mahasiswa
+                        Semester VII &bull; Kelompok 11 (3 Mahasiswa)
                     </span>
                 </div>
 

@@ -3,7 +3,7 @@
 **Mata Kuliah:** Pemrograman Berbasis Kerangka Kerja (PBKK)  
 **Program Studi:** Informatika, Fakultas Teknik, Universitas Bengkulu  
 **Judul Project:** SIPEFA — Sistem Pelaporan Fasilitas Rusak di Gedung Fakultas Teknik  
-**Kelompok (3 Mahasiswa):**
+**Kelompok 11 (3 Mahasiswa):**
 1. **R. Noor Fikhri** (`G1A024075`) — Anggota 1: Backend, Basis Data & Pembuat Sistem
 2. **Arya Pratama** (`G1A024061`) — Anggota 2: Frontend & Integrasi
 3. **M. Arrfiqi Yoga Dinanti** (`G1A024085`) — Anggota 3: QA, Pengujian & Dokumentasi
