@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Project Akhir PBKK — SIPEFA Universitas Bengkulu</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 18mm 18mm 18mm 18mm;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Times New Roman", Georgia, serif;
+            color: #111827;
+            line-height: 1.55;
+            margin: 0;
+            padding: 24px;
+            background: #e5e7eb;
+            font-size: 11pt;
+        }
+        .page {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 18mm 18mm;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .page {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            img, figure, table, .callout {
+                page-break-inside: avoid;
+            }
+        }
+        .toolbar {
+            max-width: 210mm;
+            margin: 0 auto 14px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #0b234d;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 10px;
+        }
+        .toolbar button {
+            background: #fbbf24;
+            color: #0b234d;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .doc-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 2.5px solid #0b234d;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+        .doc-header img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+        }
+        .doc-header .uni {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 9pt;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #0b234d;
+            text-transform: uppercase;
+        }
+        .doc-header h1 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 15pt;
+            margin: 4px 0 2px 0;
+            color: #0b234d;
+            line-height: 1.25;
+        }
+        .doc-header .sub {
+            font-size: 10pt;
+            color: #374151;
+            font-style: italic;
+        }
+        h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 12.5pt;
+            color: #0b234d;
+            border-bottom: 1.5px solid #cbd5e1;
+            padding-bottom: 4px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        h3 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 11pt;
+            color: #1e3a8a;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+        p, li {
+            text-align: justify;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 14px 0;
+            font-size: 9.5pt;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 6px 8px;
+            vertical-align: top;
+            text-align: left;
+        }
+        th {
+            background-color: #0b234d;
+            color: #ffffff;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-weight: 700;
+        }
+        tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+        .callout {
+            background: #f1f5f9;
+            border-left: 4px solid #0b234d;
+            padding: 10px 12px;
+            margin: 10px 0 14px 0;
+            font-size: 10pt;
+        }
+        .flow-box {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 12px 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        code {
+            font-family: Consolas, monospace;
+            font-size: 9pt;
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+        th code {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+        .flow-step {
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid #0b234d;
+            border-radius: 6px;
+            padding: 8px;
+            background: #f8fafc;
+            font-size: 8.5pt;
+        }
+        .flow-step .step-title {
+            display: block;
+            font-weight: 700;
+            color: #0b234d;
+            margin-bottom: 4px;
+        }
+        figure {
+            margin: 14px 0;
+            text-align: center;
+        }
+        figure img {
+            max-width: 100%;
+            max-height: 290px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+        figure.grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            align-items: start;
+        }
+        figure.grid-2 img {
+            width: 100%;
+            max-height: 210px;
+            object-fit: cover;
+            object-position: top;
+        }
+        figcaption {
+            font-size: 9pt;
+            font-style: italic;
+            color: #475569;
+            margin-top: 5px;
+            text-align: center;
+        }
+        code {
+            font-family: Consolas, monospace;
+            font-size: 9pt;
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar no-print">
+        <div><strong>SIPEFA — Laporan Project Akhir PBKK</strong> (Siap Cetak / Simpan ke PDF)</div>
+        <button onclick="window.print()">Cetak / Simpan sebagai PDF</button>
+    </div>
+
+    <div class="page">
+        <div class="doc-header">
+            <img src="images/logo-unib.png" alt="Logo Universitas Bengkulu">
+            <div>
+                <div class="uni">Program Studi Informatika • Fakultas Teknik • Universitas Bengkulu</div>
+                <h1>LAPORAN PROJECT AKHIR PEMROGRAMAN BERBASIS KERANGKA KERJA<br>Sistem Pelaporan Fasilitas Rusak di Gedung Fakultas Teknik (SIPEFA)</h1>
+                <div class="sub">Transformative Framework Development: From User Needs to Working Applications • Semester VII • 2026</div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 28%;">Komponen</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Judul Proyek</strong></td>
+                    <td>Sistem Pelaporan Fasilitas Rusak di Gedung Fakultas Teknik (<strong>SIPEFA</strong>)</td>
+                </tr>
+                <tr>
+                    <td><strong>Tema / Bidang</strong></td>
+                    <td>Kampus — Digitalisasi Pengaduan, Verifikasi, dan Pemeliharaan Fasilitas Fakultas</td>
+                </tr>
+                <tr>
+                    <td><strong>Semester / Kelompok</strong></td>
+                    <td>Semester VII / 3 Mahasiswa</td>
+                </tr>
+                <tr>
+                    <td><strong>Tautan Repository</strong></td>
+                    <td><code>https://github.com/ereanoor/SIPEFA.git</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Durasi Pengerjaan</strong></td>
+                    <td>14 Hari Kerja (Project-Based Learning + Transformative Learning, C6-Creating)</td>
+                </tr>
+                <tr>
+                    <td><strong>Prototipe Lokal</strong></td>
+                    <td>Aplikasi web berbasis <strong>Laravel 11 MVC</strong> (<code>http://127.0.0.1:8000</code>)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 28%;">Nama Lengkap</th>
+                    <th style="width: 18%;">NPM</th>
+                    <th>Peran Utama</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Arya Pratama</strong></td>
+                    <td><code>G1A024061</code></td>
+                    <td>Frontend &amp; Integrasi (Antarmuka Blade, Tailwind CSS, Alpine.js, Branding UNIB, Dashboard &amp; Form Interaktif)</td>
+                </tr>
+                <tr>
+                    <td><strong>R. Noor Fikhri</strong></td>
+                    <td><code>G1A024075</code></td>
+                    <td>Backend, Basis Data &amp; Pembuat Sistem (Arsitektur MVC, Migrasi 5 Entitas, Policy Keamanan, Deteksi Duplikat, Notifikasi, Foto &amp; Rekapitulasi)</td>
+                </tr>
+                <tr>
+                    <td><strong>M. Arrfiqi Yoga Dinanti</strong></td>
+                    <td><code>G1A024085</code></td>
+                    <td>QA, Pengujian &amp; Dokumentasi (14 Skenario Uji, 55 Test Otomatis PHPUnit, Simulasi Uji Pengguna, Evaluasi Efektivitas &amp; Laporan)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>A. MASALAH, KRITIK ASUMSI AWAL, DAN ALTERNATIF DESAIN</h2>
+        <h3>1.1 Latar Belakang Masalah &amp; Kritik Asumsi Awal</h3>
+        <p>Tingginya intensitas penggunaan sarana dan prasarana di Gedung Fakultas Teknik Universitas Bengkulu—seperti proyektor, AC, instalasi listrik, jaringan internet, furnitur, dan sanitasi—membuat fasilitas rentan mengalami kerusakan. Aduan yang selama ini disampaikan secara manual atau lewat chat pribadi menyebabkan laporan tercecer, rawan duplikasi untuk ruangan yang sama, minim bukti visual, serta tidak memiliki pemantauan status dan rekapitulasi digital.</p>
+        <p>Pada awalnya kelompok mengasumsikan bahwa form CRUD teks biasa sudah memadai dan duplikasi cukup dicek manual oleh petugas. Refleksi kritis terhadap alur kerja nyata membuktikan bahwa tanpa bukti foto, status bertahap, deteksi laporan ganda otomatis, notifikasi, dan rekapitulasi, petugas tetap kesulitan memverifikasi laporan dan pelapor tidak mendapatkan transparansi progres.</p>
+
+        <h3>1.2 Perbandingan Alternatif Desain</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspek Rancangan</th>
+                    <th>Alternatif A (Pembanding)</th>
+                    <th>Alternatif B (Dipilih pada SIPEFA)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Arsitektur Aplikasi</strong></td>
+                    <td>Backend REST API Laravel + Frontend SPA terpisah (React/Vue)</td>
+                    <td><strong>Monolith Laravel 11 MVC + Service Class + Blade &amp; Alpine.js</strong> — cepat dibangun dalam 14 hari, otorisasi server terpusat via <code>Policy</code>, dan mudah diuji otomatis.</td>
+                </tr>
+                <tr>
+                    <td><strong>Deteksi Duplikat</strong></td>
+                    <td>Pencocokan kemiripan teks judul/deskripsi (<em>fuzzy matching</em>)</td>
+                    <td><strong>Kueri Deterministik (<code>location_id + category + status aktif + 7 hari</code>)</strong> — konsisten untuk kerusakan ruangan yang sama meski redaksi kalimat berbeda, serta cepat dengan indeks komposit.</td>
+                </tr>
+                <tr>
+                    <td><strong>Interaksi Pengguna</strong></td>
+                    <td>Form input teks polos + tabel status statis</td>
+                    <td><strong>Peringatan duplikat real-time + unggah bukti foto + Hubungi Petugas (Chat/Telepon) + Rekapitulasi CSV/PDF</strong>.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>B. ALUR BISNIS, ARSITEKTUR SISTEM, DAN BASIS DATA</h2>
+        <h3>2.1 Penjelasan Alur Bisnis Utama SIPEFA</h3>
+        <p>Alur bisnis SIPEFA dirancang untuk mengatur proses pelaporan kerusakan fasilitas secara tertib dari sisi <strong>Pelapor</strong> (mahasiswa/dosen) maupun <strong>Petugas</strong> (pengelola sarana prasarana) dengan aturan integritas sebagai berikut:</p>
+
+        <div class="flow-box">
+            <div class="flow-step">
+                <span class="step-title">1. Pelaporan &amp; Cek Ganda</span>
+                Pelapor login, memilih lokasi &amp; kategori, mengunggah bukti foto (maks. 2 MB). Sistem langsung mengecek tiket aktif serupa 7 hari terakhir dan memberi opsi <em>Batal</em> atau <em>Tetap kirim</em>.
+            </div>
+            <div class="flow-step">
+                <span class="step-title">2. Tiket Masuk &amp; Notifikasi</span>
+                Laporan tersimpan berstatus <strong>Menunggu Verifikasi</strong>, riwayat awal dicatat di <code>report_updates</code>, dan notifikasi otomatis dikirim ke petugas (plus kanal Chat/Telepon cepat).
+            </div>
+            <div class="flow-step">
+                <span class="step-title">3. Verifikasi &amp; Penanganan</span>
+                Petugas memverifikasi (<strong>Diverifikasi</strong>), menugaskan teknisi (<strong>Diproses</strong>), hingga <strong>Selesai</strong>, atau menggabungkan laporan ganda ke tiket induk (<strong>Ditolak</strong> + catatan <code>#ID</code>).
+            </div>
+            <div class="flow-step">
+                <span class="step-title">4. Rekapitulasi &amp; Evaluasi</span>
+                Status <strong>Selesai</strong> dikunci agar tidak mundur. Seluruh riwayat dirangkum di menu <strong>Rekapitulasi</strong> per lokasi/kategori dan dapat diekspor ke <strong>CSV / PDF</strong>.
+            </div>
+        </div>
+
+        <div class="callout">
+            <strong>Aturan Bisnis Penting:</strong> (1) Pelapor hanya dapat mengedit atau membatalkan laporan miliknya sendiri selama status masih <code>Menunggu Verifikasi</code> (<code>baru</code>); (2) Status <code>Selesai</code> bersifat final dan tidak boleh dimundurkan; (3) Lokasi atau akun yang masih memiliki riwayat laporan dilarang dihapus demi menjaga integritas jejak audit pemeliharaan gedung.
+        </div>
+
+        <h3>2.2 Basis Data (5 Entitas Berelasi)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Entitas / Tabel</th>
+                    <th style="width: 34%;">Kolom &amp; Kunci Utama</th>
+                    <th>Peran dalam Alur Bisnis</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>users</code></td>
+                    <td><code>id (PK)</code>, <code>name</code>, <code>email (UK)</code>, <code>role</code> (<code>pelapor|petugas</code>)</td>
+                    <td>Menyimpan identitas pengguna dan peran hak akses sisi server.</td>
+                </tr>
+                <tr>
+                    <td><code>locations</code></td>
+                    <td><code>id (PK)</code>, <code>building</code>, <code>room</code> (<code>UK(building, room)</code>)</td>
+                    <td>Data master gedung &amp; ruangan Fakultas Teknik agar lokasi pelaporan seragam.</td>
+                </tr>
+                <tr>
+                    <td><code>reports</code></td>
+                    <td><code>id (PK)</code>, <code>user_id (FK)</code>, <code>location_id (FK)</code>, <code>photo_path</code>, <code>category</code>, <code>priority</code>, <code>status</code>, <code>duplicate_of (Self-FK)</code></td>
+                    <td>Tiket utama pengaduan kerusakan fasilitas, bukti foto, dan relasi penggabungan duplikat.</td>
+                </tr>
+                <tr>
+                    <td><code>report_updates</code></td>
+                    <td><code>id (PK)</code>, <code>report_id (FK)</code>, <code>user_id (FK)</code>, <code>status</code>, <code>note</code></td>
+                    <td>Rekam jejak kronologis setiap perubahan status dan catatan teknisi/petugas.</td>
+                </tr>
+                <tr>
+                    <td><code>notifications</code></td>
+                    <td><code>id (UUID PK)</code>, <code>notifiable</code>, <code>data (JSON)</code>, <code>read_at</code></td>
+                    <td>Menyimpan notifikasi laporan baru serta pesan chat/permintaan telepon untuk petugas.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>C. IMPLEMENTASI DAN HASIL PENGUJIAN TEKNIS</h2>
+        <p>Sistem diuji dengan <strong>14 skenario pengujian manual</strong> (normal, input tidak valid, otorisasi 403/login, serta kasus batas jendela duplikat 7 hari &amp; penguncian status final) dan pengujian otomatis <strong>PHPUnit 11.5.58</strong> menggunakan SQLite <code>:memory:</code> + <code>RefreshDatabase</code>.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Suite Pengujian (<code>tests/Feature/*</code>)</th>
+                    <th style="width: 15%; text-align: center;">Jumlah Test</th>
+                    <th>Skenario yang Diverifikasi</th>
+                    <th style="width: 15%; text-align: center;">Hasil</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>ReportWorkflowTest</code></td>
+                    <td style="text-align: center;">11</td>
+                    <td>Buat tiket, upload/ganti/hapus foto, verifikasi &amp; kunci status, validasi, proteksi 403</td>
+                    <td style="text-align: center;"><strong>Lulus</strong></td>
+                </tr>
+                <tr>
+                    <td><code>DuplicateReportDetectionTest</code></td>
+                    <td style="text-align: center;">4</td>
+                    <td>Deteksi JSON real-time, peringatan submit 7 hari, <code>force_submit</code>, gabung duplikat</td>
+                    <td style="text-align: center;"><strong>Lulus</strong></td>
+                </tr>
+                <tr>
+                    <td><code>PetugasNotificationTest</code> &amp; <code>RecapitulationTest</code></td>
+                    <td style="text-align: center;">7</td>
+                    <td>Notifikasi laporan baru, chat/telepon, tanda dibaca, rekapitulasi &amp; ekspor CSV terfilter</td>
+                    <td style="text-align: center;"><strong>Lulus</strong></td>
+                </tr>
+                <tr>
+                    <td><code>LocationManagementTest</code>, <code>UserManagementTest</code>, Auth &amp; Unit</td>
+                    <td style="text-align: center;">33</td>
+                    <td>CRUD lokasi &amp; akun, proteksi integritas relasi, registrasi terkunci <code>pelapor</code>, Breeze Auth</td>
+                    <td style="text-align: center;"><strong>Lulus</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Total Keseluruhan PHPUnit</strong></td>
+                    <td style="text-align: center;"><strong>55 Test</strong></td>
+                    <td><strong>254 Assertions — Zero Failures / Zero Skipped</strong></td>
+                    <td style="text-align: center;"><strong>100% OK</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-break"></div>
+        <h2>D. PROTOTIPE DAN TAMPILAN ANTARMUKA SISTEM</h2>
+        <p>Berikut tangkapan layar aktual dari prototipe <strong>SIPEFA</strong> yang dijalankan pada server lokal (<code>http://127.0.0.1:8000</code>):</p>
+
+        <figure>
+            <img src="images/01-beranda-sipefa.jpg" alt="Beranda Portal SIPEFA">
+            <figcaption>Gambar 1. Halaman Beranda Portal SIPEFA bernuansa Universitas Bengkulu beserta ringkasan alur status tiket.</figcaption>
+        </figure>
+
+        <figure class="grid-2">
+            <div>
+                <img src="images/02-dashboard-pelapor.jpg" alt="Dashboard Pelapor">
+                <figcaption>Gambar 2a. Dashboard Pelapor (ringkasan tiket pribadi dan tren 7 hari).</figcaption>
+            </div>
+            <div>
+                <img src="images/03-dashboard-petugas.jpg" alt="Dashboard Petugas">
+                <figcaption>Gambar 2b. Dashboard Petugas (analitik seluruh fakultas dan prioritas tinggi).</figcaption>
+            </div>
+        </figure>
+
+        <figure class="grid-2">
+            <div>
+                <img src="images/04-form-buat-laporan.png" alt="Form Buat Laporan">
+                <figcaption>Gambar 3a. Form Buat Laporan dengan deteksi duplikat otomatis &amp; upload bukti foto.</figcaption>
+            </div>
+            <div>
+                <img src="images/05-daftar-laporan-pelapor.png" alt="Daftar Laporan Saya">
+                <figcaption>Gambar 3b. Daftar Laporan Saya dengan filter dan status Menunggu Verifikasi.</figcaption>
+            </div>
+        </figure>
+
+        <figure class="grid-2">
+            <div>
+                <img src="images/06-hubungi-petugas.jpg" alt="Hubungi Petugas">
+                <figcaption>Gambar 4a. Fitur Hubungi Petugas melalui kanal Chat/Pesan Cepat atau Telepon.</figcaption>
+            </div>
+            <div>
+                <img src="images/07-notifikasi-petugas.png" alt="Pusat Notifikasi Petugas">
+                <figcaption>Gambar 4b. Pusat Notifikasi Petugas untuk laporan baru, chat, dan telepon masuk.</figcaption>
+            </div>
+        </figure>
+
+        <figure class="grid-2">
+            <div>
+                <img src="images/08-semua-laporan-petugas.png" alt="Daftar Semua Laporan">
+                <figcaption>Gambar 5a. Daftar Semua Laporan bagi Petugas dengan filter lengkap.</figcaption>
+            </div>
+            <div>
+                <img src="images/09-data-lokasi.png" alt="Data Lokasi Fasilitas">
+                <figcaption>Gambar 5b. Pengelolaan Data Lokasi (gedung &amp; ruangan) Fakultas Teknik.</figcaption>
+            </div>
+        </figure>
+
+        <figure class="grid-2">
+            <div>
+                <img src="images/10-manajemen-akun.jpg" alt="Manajemen Akun Pengguna">
+                <figcaption>Gambar 6a. Manajemen Akun Pengguna (<code>pelapor</code> dan <code>petugas</code>).</figcaption>
+            </div>
+            <div>
+                <img src="images/11-rekapitulasi-csv.png" alt="Rekapitulasi Data Kerusakan">
+                <figcaption>Gambar 6b. Halaman Rekapitulasi Kerusakan dengan ekspor CSV UTF-8 dan cetak PDF.</figcaption>
+            </div>
+        </figure>
+
+        <h2>E. EFEKTIVITAS, REVISI, KETERBATASAN, DAN PENGGUNAAN AI</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Indikator Efektivitas (Simulasi <code>n = 2</code> Peserta, 4 Tugas Inti)</th>
+                    <th>Sebelum (Manual Chat/Lisan)</th>
+                    <th>Sesudah (SIPEFA)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Tingkat Keberhasilan Tugas (<em>Task Completion Rate</em>)</strong></td>
+                    <td>2 dari 4 tugas (50%)</td>
+                    <td><strong>4 dari 4 tugas (100%)</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Rata-rata Waktu 1 Siklus (Lapor + Cek Duplikat + Rekap)</strong></td>
+                    <td>4–6 menit</td>
+                    <td><strong>45–75 detik (~4x lebih cepat)</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Pencegahan Duplikasi &amp; Jejak Audit</strong></td>
+                    <td>Tidak terdeteksi; riwayat tercecer</td>
+                    <td><strong>Peringatan otomatis &lt; 1 detik; 100% tercatat di <code>report_updates</code></strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <ul>
+            <li><strong>Revisi Berdasarkan Uji Pengguna:</strong> Penambahan unggah bukti foto kerusakan, penambahan status <code>Diverifikasi</code> dan label <code>Menunggu Verifikasi</code>, serta penambahan fitur Rekapitulasi/Ekspor CSV, Manajemen Akun, dan Pusat Notifikasi + Hubungi Petugas.</li>
+            <li><strong>Keterbatasan:</strong> Evaluasi dilakukan pada lingkungan lokal dengan data sintetis dan 2 peserta simulasi; ruang lingkup dibatasi pada Gedung Fakultas Teknik serta belum terhubung dengan sistem inventaris BMN universitas atau gateway WhatsApp eksternal.</li>
+            <li><strong>Penggunaan AI Generatif:</strong> Digunakan sebatas membantu kerangka kode <em>boilerplate</em>, variasi test PHPUnit, dan perapian CSS/dokumentasi; seluruh logika bisnis, skema database, keamanan Policy, dan eksekusi 55 test diverifikasi mandiri oleh tim.</li>
+        </ul>
+
+        <h2>F. REFERENSI</h2>
+        <ol>
+            <li>Anderson, L. W., &amp; Krathwohl, D. R. (Eds.). (2001). <em>A Taxonomy for Learning, Teaching, and Assessing</em>. Longman.</li>
+            <li>Mezirow, J. (1991). <em>Transformative Dimensions of Adult Learning</em>. Jossey-Bass.</li>
+            <li>Laravel Documentation (v11.x). <em>Eloquent ORM, Authorization, Notifications, and Testing</em>. https://laravel.com/docs/11.x</li>
+            <li>Universitas Bengkulu. <em>Panduan Project Akhir Pemrograman Berbasis Kerangka Kerja (PBKK)</em>.</li>
+        </ol>
+
+        <h2>LAMPIRAN A. PROPOSAL RINGKAS &amp; LOGBOOK KONTRIBUSI</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 28%;">Komponen Proposal</th>
+                    <th>Isian Kelompok</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Masalah, pengguna &amp; solusi saat ini</strong></td>
+                    <td>Aduan kerusakan fasilitas Fakultas Teknik UNIB masih lewat chat/lisan sehingga tercecer, duplikatif, tanpa bukti foto, dan tanpa rekapitulasi digital.</td>
+                </tr>
+                <tr>
+                    <td><strong>Asumsi awal &amp; bukti dibutuhkan</strong></td>
+                    <td>Form CRUD teks dianggap cukup; dibuktikan melalui kritik alur nyata, uji 2 peserta simulasi, dan pengujian batas duplikat 7 hari.</td>
+                </tr>
+                <tr>
+                    <td><strong>Kebutuhan, alur utama &amp; framework</strong></td>
+                    <td>Laravel 11 MVC + Service + Policy; 5 entitas berelasi; status <code>Menunggu Verifikasi &rarr; Diverifikasi &rarr; Diproses &rarr; Selesai</code>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Dua alternatif desain &amp; pilihan</strong></td>
+                    <td>Monolith Laravel MVC + Blade/Alpine.js (dipilih) vs REST API + SPA; Deteksi duplikat deterministik (dipilih) vs fuzzy text matching.</td>
+                </tr>
+                <tr>
+                    <td><strong>Kontribusi inovasi &amp; efektivitas</strong></td>
+                    <td>Deteksi laporan ganda otomatis + gabung duplikat, notifikasi + hubungi petugas, bukti foto, rekapitulasi CSV; diukur lewat keberhasilan &amp; waktu tugas.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">Hari</th>
+                    <th style="width: 25%;">Nama / NPM</th>
+                    <th>Aktivitas dan Hasil</th>
+                    <th style="width: 25%;">Bukti / Tautan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1–2</td>
+                    <td>Seluruh Anggota</td>
+                    <td>Identifikasi masalah manual, kritik asumsi awal, Proposal Bab I, dan perbandingan alternatif desain.</td>
+                    <td>Proposal &amp; <code>dokumen-pbkk/01</code></td>
+                </tr>
+                <tr>
+                    <td>3–7</td>
+                    <td>R. Noor Fikhri (<code>G1A024075</code>)</td>
+                    <td>Perancangan arsitektur MVC, migrasi 5 tabel, seeder, Policy keamanan, deteksi duplikat, notifikasi, foto, dan rekapitulasi CSV.</td>
+                    <td><code>app/</code>, <code>database/</code>, <code>routes/web.php</code></td>
+                </tr>
+                <tr>
+                    <td>5–10</td>
+                    <td>Arya Pratama (<code>G1A024061</code>)</td>
+                    <td>Antarmuka Blade + Tailwind CSS bernuansa UNIB, integrasi Alpine.js (cek duplikat, pratinjau foto, notifikasi), dashboard &amp; landing page.</td>
+                    <td><code>resources/views/</code>, <code>public/images/</code></td>
+                </tr>
+                <tr>
+                    <td>10–14</td>
+                    <td>M. Arrfiqi Yoga Dinanti (<code>G1A024085</code>)</td>
+                    <td>Skenario pengujian manual, verifikasi 55 test PHPUnit, uji simulasi pengguna, evaluasi efektivitas, revisi, dan laporan/slide.</td>
+                    <td><code>tests/Feature/</code>, <code>dokumen-pbkk/</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>LAMPIRAN B. REFLEKSI INDIVIDU &amp; PENILAIAN SEJAWAT</h2>
+        <p><strong>R. Noor Fikhri (<code>G1A024075</code>) — Backend, Basis Data &amp; Pembuat Sistem:</strong> Awalnya saya berasumsi sistem pelaporan cukup dibangun sebagai CRUD teks biasa dan duplikasi dicek manual oleh petugas. Setelah menelaah kasus aduan berulang pada ruangan yang sama, asumsi itu berubah. Saya membangun backend Laravel 11 MVC dengan lima entitas berelasi, otorisasi berlapis melalui middleware dan Policy, service <code>DuplicateReportDetector</code>, notifikasi petugas, serta modul ekspor CSV. Pasca-uji pengguna, saya menambahkan upload bukti foto, status <code>Menunggu Verifikasi</code> dan <code>Diverifikasi</code>, serta memastikan kompatibilitas MySQL dan SQLite. Ke depan, saya akan melibatkan uji prototipe lebih awal sebelum membekukan skema awal.</p>
+        <p><strong>Arya Pratama (<code>G1A024061</code>) — Frontend &amp; Integrasi:</strong> Sebelumnya saya mengira tampilan sederhana sudah memadai selama formulir berfungsi. Uji simulasi menunjukkan pengguna butuh kejelasan fungsi portal, perbedaan warna status, dan umpan balik real-time. Saya menyusun antarmuka Blade dan Tailwind CSS bernuansa biru navy dan emas Universitas Bengkulu, mengintegrasikan komponen Alpine.js untuk peringatan duplikat, pratinjau bukti foto, serta lonceng notifikasi petugas, lalu menyempurnakan halaman beranda dan mode cetak rekapitulasi. Pada proyek berikutnya, saya akan membuat wireframe komponen responsif lebih dulu sebelum implementasi Blade.</p>
+        <p><strong>M. Arrfiqi Yoga Dinanti (<code>G1A024085</code>) — QA, Pengujian &amp; Dokumentasi:</strong> Asumsi awal saya adalah uji klik manual untuk skenario normal sudah mencukupi. Saat menguji kasus batas dan hak akses, pengujian otomatis terbukti krusial untuk mencegah pelapor mengakses tiket pihak lain atau petugas memundurkan status selesai. Saya merancang empat belas skenario uji, memverifikasi lima puluh lima test PHPUnit dengan <code>RefreshDatabase</code>, serta menjalankan simulasi pengguna yang mendorong penambahan bukti foto dan ekspor CSV. Ke depan, pengujian otomatis akan ditulis paralel sejak awal pengembangan.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 28%;">Nama Rekan</th>
+                    <th style="width: 12%; text-align: center;">Kontribusi</th>
+                    <th style="width: 12%; text-align: center;">Kolaborasi</th>
+                    <th style="width: 14%; text-align: center;">Tanggung Jawab</th>
+                    <th>Bukti Singkat</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Arya Pratama (<code>G1A024061</code>)</td>
+                    <td style="text-align: center;">4</td>
+                    <td style="text-align: center;">4</td>
+                    <td style="text-align: center;">4</td>
+                    <td>Antarmuka UNIB, dashboard responsif, integrasi Alpine.js, dan pratinjau foto.</td>
+                </tr>
+                <tr>
+                    <td>R. Noor Fikhri (<code>G1A024075</code>)</td>
+                    <td style="text-align: center;">4</td>
+                    <td style="text-align: center;">4</td>
+                    <td style="text-align: center;">4</td>
+                    <td>Arsitektur backend Laravel 11, 5 entitas DB, keamanan Policy, deteksi duplikat, notifikasi &amp; ekspor CSV.</td>
+                </tr>
+                <tr>
+                    <td>M. Arrfiqi Yoga Dinanti (<code>G1A024085</code>)</td>
+                    <td style="text-align: center;">4</td>
+                    <td style="text-align: center;">4</td>
+                    <td style="text-align: center;">4</td>
+                    <td>14 skenario uji, 55 test PHPUnit, uji simulasi pengguna, evaluasi efektivitas &amp; laporan/slide.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
