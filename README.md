@@ -4,7 +4,7 @@
 
 Dibangun untuk Project Akhir mata kuliah **Pemrograman Berbasis Kerangka Kerja**, Program Studi Informatika, **Universitas Bengkulu**.
 
----
+--
 
 ## Fitur Utama
 
