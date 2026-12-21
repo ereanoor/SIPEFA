@@ -90,3 +90,7 @@ Seeder (`UserSeeder`) membuat akun contoh non-pribadi berikut menggunakan kata s
 | `pelapor` | `pelapor3@example.test` | Pelapor demo 3 |
 
 Data awal juga menyertakan **10 lokasi** di lingkungan Fakultas Teknik dan **18 laporan** lintas status/kategori/prioritas, termasuk 2 pasangan aktif yang berpotensi duplikat.
+
+## Lisensi & Catatan Akademik
+
+Proyek ini dibuat untuk keperluan akademik mata kuliah **Pemrograman Berbasis Kerangka Kerja**, Program Studi Informatika, Fakultas Teknik, Universitas Bengkulu.
