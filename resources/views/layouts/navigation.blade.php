@@ -1,6 +1,6 @@
 <aside
     :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-    class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200/90 flex flex-col justify-between transition-transform duration-200 ease-out lg:static lg:inset-auto"
+    class="print:hidden fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200/90 flex flex-col justify-between transition-transform duration-200 ease-out lg:static lg:inset-auto"
 >
     <div>
         {{-- Brand Logo UNIB --}}
@@ -81,6 +81,17 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                                 </svg>
                                 Manajemen Akun
+                            </span>
+                        </x-nav-link>
+                    @endif
+
+                    @if (Auth::user()->isPetugas() && Route::has('recapitulation.index'))
+                        <x-nav-link :href="route('recapitulation.index')" :active="request()->routeIs('recapitulation.*')">
+                            <span class="flex items-center gap-2.5">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                                Rekapitulasi
                             </span>
                         </x-nav-link>
                     @endif

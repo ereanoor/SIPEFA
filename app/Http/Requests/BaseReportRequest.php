@@ -19,6 +19,7 @@ abstract class BaseReportRequest extends FormRequest
             'location_id' => ['required', 'integer', 'exists:locations,id'],
             'category' => ['required', Rule::in(Report::CATEGORIES)],
             'priority' => ['required', Rule::in(Report::PRIORITIES)],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 
@@ -38,6 +39,9 @@ abstract class BaseReportRequest extends FormRequest
             'category.in' => 'Kategori yang dipilih tidak valid.',
             'priority.required' => 'Prioritas wajib dipilih.',
             'priority.in' => 'Prioritas yang dipilih tidak valid.',
+            'photo.image' => 'Bukti foto harus berupa file gambar.',
+            'photo.mimes' => 'Format bukti foto harus JPG, JPEG, PNG, atau WEBP.',
+            'photo.max' => 'Ukuran bukti foto maksimal 2 MB.',
         ];
     }
 }

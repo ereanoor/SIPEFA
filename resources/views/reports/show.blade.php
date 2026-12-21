@@ -99,6 +99,24 @@
                     <p class="mt-2 text-slate-800 whitespace-pre-line leading-relaxed text-sm sm:text-base">{{ $report->description }}</p>
                 </div>
 
+                @if ($report->photo_path)
+                    <div class="border-t border-slate-100 pt-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Bukti Foto Kerusakan</h3>
+                            <a href="{{ $report->photoUrl() }}" target="_blank" rel="noopener" class="text-xs font-semibold text-[#0b234d] hover:underline">
+                                Buka Ukuran Penuh
+                            </a>
+                        </div>
+                        <a href="{{ $report->photoUrl() }}" target="_blank" rel="noopener" class="inline-block overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md transition">
+                            <img
+                                src="{{ $report->photoUrl() }}"
+                                alt="Bukti foto laporan #{{ $report->id }}"
+                                class="max-h-80 w-auto object-contain"
+                            />
+                        </a>
+                    </div>
+                @endif
+
                 @if ($report->duplicates->isNotEmpty())
                     <div class="border-t border-slate-100 pt-5">
                         <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Laporan Duplikat yang Digabung</h3>

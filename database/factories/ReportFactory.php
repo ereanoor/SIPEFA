@@ -26,11 +26,19 @@ class ReportFactory extends Factory
             'location_id' => Location::factory(),
             'title' => fake()->sentence(5),
             'description' => fake()->paragraph(2),
+            'photo_path' => null,
             'category' => fake()->randomElement(Report::CATEGORIES),
             'priority' => fake()->randomElement(Report::PRIORITIES),
             'status' => Report::STATUS_BARU,
             'duplicate_of' => null,
         ];
+    }
+
+    public function diverifikasi(): static
+    {
+        return $this->state(fn () => [
+            'status' => Report::STATUS_DIVERIFIKASI,
+        ]);
     }
 
     public function diproses(): static

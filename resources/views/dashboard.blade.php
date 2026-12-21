@@ -54,10 +54,10 @@
                     </div>
                 </a>
 
-                {{-- Kartu 2: Laporan Baru --}}
+                {{-- Kartu 2: Menunggu Verifikasi --}}
                 <a href="{{ route('reports.index', ['status' => Report::STATUS_BARU]) }}" class="group rounded-2xl bg-white border border-slate-200/90 p-5 shadow-sm hover:shadow-md transition">
                     <div class="flex items-center justify-between">
-                        <span class="text-sm font-semibold text-slate-700">Laporan Baru</span>
+                        <span class="text-sm font-semibold text-slate-700">Menunggu Verifikasi</span>
                         <span class="w-8 h-8 rounded-full border border-slate-200 text-slate-600 flex items-center justify-center group-hover:border-[#0b234d] group-hover:text-[#0b234d] transition">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M7 7h10v10" />
@@ -67,7 +67,7 @@
                     <div class="mt-3 text-4xl font-extrabold tracking-tight text-slate-900">{{ $statusCounts[Report::STATUS_BARU] }}</div>
                     <div class="mt-3 inline-flex items-center gap-1.5 text-xs text-sky-700 font-medium">
                         <span class="w-2 h-2 rounded-full bg-sky-500"></span>
-                        Menunggu verifikasi petugas
+                        Diverifikasi: {{ $statusCounts[Report::STATUS_DIVERIFIKASI] }} tiket
                     </div>
                 </a>
 
@@ -165,7 +165,7 @@
                             </div>
                             <p class="mt-1.5 text-xs text-slate-500 leading-relaxed">
                                 @if (Auth::user()->isPetugas())
-                                    Segera verifikasi tiket berstatus <strong>Baru</strong> dan tinjau laporan duplikat ({{ $mergedDuplicatesCount }} tiket telah digabung).
+                                    Segera verifikasi tiket berstatus <strong>Menunggu Verifikasi</strong> dan tinjau laporan duplikat ({{ $mergedDuplicatesCount }} tiket telah digabung).
                                 @else
                                     Gunakan deteksi laporan ganda otomatis sebelum mengirim tiket baru untuk menghindari laporan berulang.
                                 @endif

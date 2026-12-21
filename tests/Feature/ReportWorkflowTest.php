@@ -7,6 +7,8 @@ use App\Models\Report;
 use App\Models\ReportUpdate;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ReportWorkflowTest extends TestCase
@@ -248,5 +250,87 @@ class ReportWorkflowTest extends TestCase
         $deleteResponse->assertRedirect(route('reports.index'));
         $this->assertDatabaseMissing('reports', ['id' => $report->id]);
         $this->assertSame(0, ReportUpdate::where('report_id', $report->id)->count());
+    }
+
+    public function test_pelapor_dapat_mengunggah_mengganti_dan_menghapus_bukti_foto_laporan(): void
+    {
+        Storage::fake('public');
+
+        $pelapor = User::factory()->pelapor()->create();
+        $location = Location::factory()->create();
+        $photo = UploadedFile::fake()->image('kerusakan-ac.jpg', 640, 480);
+
+        $storeResponse = $this->actingAs($pelapor)->post(route('reports.store'), [
+            'title' => 'AC bocor menetes ke meja dosen',
+            'description' => 'Air menetes dari unit indoor AC sebelah kiri.',
+            'location_id' => $location->id,
+            'category' => Report::CATEGORY_AC,
+            'priority' => Report::PRIORITY_TINGGI,
+            'photo' => $photo,
+        ]);
+
+        $report = Report::firstOrFail();
+        $storeResponse->assertRedirect(route('reports.show', $report));
+        $this->assertNotNull($report->photo_path);
+        Storage::disk('public')->assertExists($report->photo_path);
+
+        $oldPath = $report->photo_path;
+        $replacementPhoto = UploadedFile::fake()->image('kerusakan-baru.png', 800, 600);
+
+        $this->actingAs($pelapor)->put(route('reports.update', $report), [
+            'title' => 'AC bocor menetes deras ke meja',
+            'description' => 'Air menetes makin deras setelah 15 menit AC dinyalakan.',
+            'location_id' => $location->id,
+            'category' => Report::CATEGORY_AC,
+            'priority' => Report::PRIORITY_TINGGI,
+            'photo' => $replacementPhoto,
+        ])->assertRedirect(route('reports.show', $report));
+
+        $report->refresh();
+        Storage::disk('public')->assertMissing($oldPath);
+        Storage::disk('public')->assertExists($report->photo_path);
+
+        $newPath = $report->photo_path;
+        $this->actingAs($pelapor)->delete(route('reports.destroy', $report))
+            ->assertRedirect(route('reports.index'));
+
+        Storage::disk('public')->assertMissing($newPath);
+    }
+
+    public function test_petugas_dapat_memverifikasi_laporan_dan_tidak_bisa_mundur_dari_diverifikasi_ke_baru(): void
+    {
+        $petugas = User::factory()->petugas()->create();
+        $report = Report::factory()->create([
+            'status' => Report::STATUS_BARU,
+            'priority' => Report::PRIORITY_SEDANG,
+        ]);
+
+        $this->actingAs($petugas)
+            ->patch(route('reports.status.update', $report), [
+                'status' => Report::STATUS_DIVERIFIKASI,
+                'priority' => Report::PRIORITY_TINGGI,
+                'note' => 'Kerusakan terverifikasi valid di lokasi.',
+            ])
+            ->assertRedirect(route('reports.show', $report));
+
+        $this->assertDatabaseHas('reports', [
+            'id' => $report->id,
+            'status' => Report::STATUS_DIVERIFIKASI,
+        ]);
+
+        $this->actingAs($petugas)
+            ->from(route('reports.show', $report))
+            ->patch(route('reports.status.update', $report), [
+                'status' => Report::STATUS_BARU,
+                'priority' => Report::PRIORITY_TINGGI,
+                'note' => 'Coba mundur ke baru.',
+            ])
+            ->assertRedirect(route('reports.show', $report))
+            ->assertSessionHasErrors('status');
+
+        $this->assertDatabaseHas('reports', [
+            'id' => $report->id,
+            'status' => Report::STATUS_DIVERIFIKASI,
+        ]);
     }
 }

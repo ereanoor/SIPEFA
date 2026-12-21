@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RecapitulationController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -40,6 +41,11 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('locations', LocationController::class)->except(['show']);
         Route::resource('users', UserController::class)->except(['show']);
+
+        Route::get('/recapitulation', [RecapitulationController::class, 'index'])
+            ->name('recapitulation.index');
+        Route::get('/recapitulation/export', [RecapitulationController::class, 'export'])
+            ->name('recapitulation.export');
 
         Route::get('/notifications', [NotificationController::class, 'index'])
             ->name('notifications.index');

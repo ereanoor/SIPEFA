@@ -11,11 +11,18 @@
                     Menampilkan {{ $reports->total() }} tiket laporan fasilitas kampus
                 </p>
             </div>
-            @can('create', Report::class)
-                <a href="{{ route('reports.create') }}" class="inline-flex items-center px-4 py-2.5 bg-[#0b234d] border border-transparent rounded-full font-bold text-xs text-white uppercase tracking-widest hover:bg-[#153e85] shadow-sm transition">
-                    + Buat Laporan Baru
-                </a>
-            @endcan
+            <div class="flex flex-wrap items-center gap-2">
+                @if (Auth::user()->isPetugas() && Route::has('recapitulation.index'))
+                    <a href="{{ route('recapitulation.index') }}" class="inline-flex items-center px-4 py-2.5 bg-white border border-slate-300 rounded-full font-semibold text-xs text-slate-700 uppercase tracking-widest hover:bg-slate-50 transition">
+                        Rekapitulasi &amp; CSV
+                    </a>
+                @endif
+                @can('create', Report::class)
+                    <a href="{{ route('reports.create') }}" class="inline-flex items-center px-4 py-2.5 bg-[#0b234d] border border-transparent rounded-full font-bold text-xs text-white uppercase tracking-widest hover:bg-[#153e85] shadow-sm transition">
+                        + Buat Laporan Baru
+                    </a>
+                @endcan
+            </div>
         </div>
     </x-slot>
 
@@ -114,9 +121,16 @@
                                         #{{ $report->id }}
                                     </td>
                                     <td class="px-5 py-4">
-                                        <a href="{{ route('reports.show', $report) }}" class="font-semibold text-slate-900 hover:text-[#0b234d] transition">
-                                            {{ $report->title }}
-                                        </a>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <a href="{{ route('reports.show', $report) }}" class="font-semibold text-slate-900 hover:text-[#0b234d] transition">
+                                                {{ $report->title }}
+                                            </a>
+                                            @if ($report->photo_path)
+                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                                                    Foto
+                                                </span>
+                                            @endif
+                                        </div>
                                         <div class="text-xs text-slate-500 mt-0.5">
                                             {{ $report->location->full_name }}
                                         </div>

@@ -27,7 +27,7 @@
                 })"
                 x-init="init()"
             >
-                <form method="POST" action="{{ route('reports.store') }}" class="space-y-5">
+                <form method="POST" action="{{ route('reports.store') }}" enctype="multipart/form-data" class="space-y-5">
                     @csrf
 
                     @include('reports._form', [

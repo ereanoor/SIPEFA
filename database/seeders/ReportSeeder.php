@@ -131,9 +131,9 @@ class ReportSeeder extends Seeder
                 'description' => 'Beberapa kursi mahasiswa di sisi jendela goyah dan berisiko patah bila diduduki.',
                 'category' => Report::CATEGORY_FURNITUR,
                 'priority' => Report::PRIORITY_RENDAH,
-                'status' => Report::STATUS_BARU,
+                'status' => Report::STATUS_DIVERIFIKASI,
                 'days_ago' => 2,
-                'note' => null,
+                'note' => 'Laporan telah diverifikasi petugas sarpras dan dijadwalkan perbaikan.',
             ],
             [
                 'user' => $pelapor1,
@@ -258,7 +258,20 @@ class ReportSeeder extends Seeder
                 ],
             ];
 
-            if ($item['status'] === Report::STATUS_DIPROSES) {
+            if ($item['status'] === Report::STATUS_DIVERIFIKASI) {
+                $history[] = [
+                    'status' => Report::STATUS_DIVERIFIKASI,
+                    'note' => $item['note'] ?? 'Laporan telah diverifikasi oleh petugas.',
+                    'by' => $petugas,
+                    'at' => $createdAt->copy()->addHours(2),
+                ];
+            } elseif ($item['status'] === Report::STATUS_DIPROSES) {
+                $history[] = [
+                    'status' => Report::STATUS_DIVERIFIKASI,
+                    'note' => 'Laporan valid dan telah diverifikasi petugas.',
+                    'by' => $petugas,
+                    'at' => $createdAt->copy()->addHours(2),
+                ];
                 $history[] = [
                     'status' => Report::STATUS_DIPROSES,
                     'note' => $item['note'],
@@ -267,10 +280,16 @@ class ReportSeeder extends Seeder
                 ];
             } elseif ($item['status'] === Report::STATUS_SELESAI) {
                 $history[] = [
-                    'status' => Report::STATUS_DIPROSES,
+                    'status' => Report::STATUS_DIVERIFIKASI,
                     'note' => 'Laporan diverifikasi dan diteruskan ke teknisi.',
                     'by' => $petugas,
-                    'at' => $createdAt->copy()->addHours(3),
+                    'at' => $createdAt->copy()->addHours(2),
+                ];
+                $history[] = [
+                    'status' => Report::STATUS_DIPROSES,
+                    'note' => 'Teknisi mulai melakukan perbaikan di lokasi.',
+                    'by' => $petugas,
+                    'at' => $createdAt->copy()->addHours(5),
                 ];
                 $history[] = [
                     'status' => Report::STATUS_SELESAI,

@@ -130,20 +130,20 @@
                             </div>
                             <div class="grid grid-cols-2 gap-2.5 text-xs">
                                 <div class="p-3 rounded-xl bg-sky-50 border border-sky-100">
-                                    <div class="font-bold text-sky-800">1. Baru</div>
-                                    <div class="text-sky-700/80 mt-0.5">Tiket dikirim pelapor</div>
+                                    <div class="font-bold text-sky-800">1. Menunggu Verifikasi</div>
+                                    <div class="text-sky-700/80 mt-0.5">Tiket &amp; bukti foto masuk</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-100">
+                                    <div class="font-bold text-indigo-800">2. Diverifikasi</div>
+                                    <div class="text-indigo-700/80 mt-0.5">Valid &amp; siap ditangani</div>
                                 </div>
                                 <div class="p-3 rounded-xl bg-amber-50 border border-amber-100">
-                                    <div class="font-bold text-amber-800">2. Diproses</div>
-                                    <div class="text-amber-700/80 mt-0.5">Diverifikasi &amp; ditangani</div>
+                                    <div class="font-bold text-amber-800">3. Diproses</div>
+                                    <div class="text-amber-700/80 mt-0.5">Sedang diperbaiki teknisi</div>
                                 </div>
                                 <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
-                                    <div class="font-bold text-emerald-800">3. Selesai</div>
+                                    <div class="font-bold text-emerald-800">4. Selesai</div>
                                     <div class="text-emerald-700/80 mt-0.5">Fasilitas pulih normal</div>
-                                </div>
-                                <div class="p-3 rounded-xl bg-rose-50 border border-rose-100">
-                                    <div class="font-bold text-rose-800">4. Ditolak / Duplikat</div>
-                                    <div class="text-rose-700/80 mt-0.5">Digabung ke tiket induk</div>
                                 </div>
                             </div>
                         </div>
@@ -210,6 +210,54 @@
                         <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200">Gedung Fakultas Teknik</span>
                         <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200">Gedung Lab Informatika</span>
                         <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200">Gedung Dekanat Teknik</span>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Tim Pengembang Project Akhir PBKK --}}
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-amber-600">Tim Pengembang</div>
+                        <h3 class="text-xl font-bold text-[#0b234d]">Kelompok Project Akhir PBKK — Informatika UNIB</h3>
+                    </div>
+                    <span class="inline-flex items-center self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-[#0b234d] border border-blue-100">
+                        Semester VII &bull; Kelompok 3 Mahasiswa
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-full bg-[#0b234d] text-amber-300 font-bold text-sm flex items-center justify-center shrink-0">
+                            RN
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900">R. Noor Fikhri</div>
+                            <div class="text-xs font-mono text-[#0b234d] font-semibold">G1A024075</div>
+                            <div class="mt-1 text-xs text-slate-600">Backend, Basis Data &amp; Arsitektur Sistem</div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-full bg-amber-400 text-slate-950 font-bold text-sm flex items-center justify-center shrink-0">
+                            AP
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900">Arya Pratama</div>
+                            <div class="text-xs font-mono text-[#0b234d] font-semibold">G1A024061</div>
+                            <div class="mt-1 text-xs text-slate-600">Frontend, Antarmuka &amp; Integrasi</div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">
+                            MY
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900">M. Arrfiqi Yoga Dinanti</div>
+                            <div class="text-xs font-mono text-[#0b234d] font-semibold">G1A024085</div>
+                            <div class="mt-1 text-xs text-slate-600">QA, Pengujian &amp; Dokumentasi</div>
+                        </div>
                     </div>
                 </div>
             </div>

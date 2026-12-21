@@ -31,7 +31,9 @@ class DashboardController extends Controller
         }
 
         $totalReports = array_sum($statusCounts);
-        $activeReportsCount = $statusCounts[Report::STATUS_BARU] + $statusCounts[Report::STATUS_DIPROSES];
+        $activeReportsCount = $statusCounts[Report::STATUS_BARU]
+            + $statusCounts[Report::STATUS_DIVERIFIKASI]
+            + $statusCounts[Report::STATUS_DIPROSES];
         $completionRate = $totalReports > 0
             ? (int) round(($statusCounts[Report::STATUS_SELESAI] / $totalReports) * 100)
             : 0;
@@ -100,7 +102,7 @@ class DashboardController extends Controller
             ->with(['user', 'location'])
             ->when(
                 $user->isPetugas(),
-                fn ($query) => $query->orderByRaw("CASE WHEN status = 'baru' THEN 0 WHEN status = 'diproses' THEN 1 ELSE 2 END")
+                fn ($query) => $query->orderByRaw("CASE WHEN status = 'baru' THEN 0 WHEN status = 'diverifikasi' THEN 1 WHEN status = 'diproses' THEN 2 ELSE 3 END")
             )
             ->latest('id')
             ->limit(5)

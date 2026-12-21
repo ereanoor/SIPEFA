@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Report extends Model
 {
@@ -67,6 +68,8 @@ class Report extends Model
 
     public const STATUS_BARU = 'baru';
 
+    public const STATUS_DIVERIFIKASI = 'diverifikasi';
+
     public const STATUS_DIPROSES = 'diproses';
 
     public const STATUS_SELESAI = 'selesai';
@@ -75,6 +78,7 @@ class Report extends Model
 
     public const STATUSES = [
         self::STATUS_BARU,
+        self::STATUS_DIVERIFIKASI,
         self::STATUS_DIPROSES,
         self::STATUS_SELESAI,
         self::STATUS_DITOLAK,
@@ -82,11 +86,13 @@ class Report extends Model
 
     public const ACTIVE_STATUSES = [
         self::STATUS_BARU,
+        self::STATUS_DIVERIFIKASI,
         self::STATUS_DIPROSES,
     ];
 
     public const STATUS_LABELS = [
-        self::STATUS_BARU => 'Baru',
+        self::STATUS_BARU => 'Menunggu Verifikasi',
+        self::STATUS_DIVERIFIKASI => 'Diverifikasi',
         self::STATUS_DIPROSES => 'Diproses',
         self::STATUS_SELESAI => 'Selesai',
         self::STATUS_DITOLAK => 'Ditolak',
@@ -100,6 +106,7 @@ class Report extends Model
         'location_id',
         'title',
         'description',
+        'photo_path',
         'category',
         'priority',
         'status',
@@ -156,10 +163,15 @@ class Report extends Model
         return $this->status === self::STATUS_SELESAI;
     }
 
+    public function photoUrl(): ?string
+    {
+        return $this->photo_path ? Storage::disk('public')->url($this->photo_path) : null;
+    }
+
     /**
      * Menentukan apakah status saat ini boleh berpindah ke status tujuan.
-     * Aturan bisnis: status tidak boleh mundur dari "selesai", dan status "diproses"
-     * tidak mundur kembali ke "baru".
+     * Aturan bisnis: status tidak boleh mundur dari "selesai", status "diproses"
+     * tidak mundur ke "baru"/"diverifikasi", dan "diverifikasi" tidak mundur ke "baru".
      */
     public function canTransitionTo(string $targetStatus): bool
     {
@@ -171,7 +183,14 @@ class Report extends Model
             return false;
         }
 
-        if ($this->status === self::STATUS_DIPROSES && $targetStatus === self::STATUS_BARU) {
+        if (
+            $this->status === self::STATUS_DIPROSES
+            && in_array($targetStatus, [self::STATUS_BARU, self::STATUS_DIVERIFIKASI], true)
+        ) {
+            return false;
+        }
+
+        if ($this->status === self::STATUS_DIVERIFIKASI && $targetStatus === self::STATUS_BARU) {
             return false;
         }
 

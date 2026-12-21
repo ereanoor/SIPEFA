@@ -30,7 +30,7 @@
             {{-- Konten Utama Kanan --}}
             <div class="flex-1 flex flex-col min-w-0">
                 {{-- Top Header Bar --}}
-                <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80">
+                <header class="print:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80">
                     <div class="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
                         <div class="flex items-center gap-3 flex-1 min-w-0">
                             <button

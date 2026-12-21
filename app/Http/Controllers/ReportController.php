@@ -19,6 +19,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ReportController extends Controller
@@ -146,6 +147,10 @@ class ReportController extends Controller
             'priority',
         ]);
 
+        if ($request->hasFile('photo')) {
+            $reportData['photo_path'] = $request->file('photo')->store('reports', 'public');
+        }
+
         $report = DB::transaction(function () use ($request, $reportData) {
             $report = Report::create([
                 ...$reportData,
@@ -157,7 +162,7 @@ class ReportController extends Controller
                 'report_id' => $report->id,
                 'user_id' => $request->user()->id,
                 'status' => Report::STATUS_BARU,
-                'note' => 'Laporan dibuat oleh pelapor.',
+                'note' => 'Laporan dibuat oleh pelapor (Menunggu Verifikasi).',
             ]);
 
             return $report;
@@ -170,7 +175,7 @@ class ReportController extends Controller
 
         return redirect()
             ->route('reports.show', $report)
-            ->with('success', 'Laporan fasilitas rusak berhasil dikirim dan berstatus Baru.');
+            ->with('success', 'Laporan fasilitas rusak berhasil dikirim dan berstatus Menunggu Verifikasi.');
     }
 
     /**
@@ -227,7 +232,26 @@ class ReportController extends Controller
     {
         Gate::authorize('update', $report);
 
-        $report->update($request->validated());
+        $validated = $request->validated();
+        $reportData = Arr::only($validated, [
+            'title',
+            'description',
+            'location_id',
+            'category',
+            'priority',
+        ]);
+
+        if ($request->hasFile('photo')) {
+            if ($report->photo_path) {
+                Storage::disk('public')->delete($report->photo_path);
+            }
+            $reportData['photo_path'] = $request->file('photo')->store('reports', 'public');
+        } elseif ($request->boolean('remove_photo') && $report->photo_path) {
+            Storage::disk('public')->delete($report->photo_path);
+            $reportData['photo_path'] = null;
+        }
+
+        $report->update($reportData);
 
         return redirect()
             ->route('reports.show', $report)
@@ -240,6 +264,10 @@ class ReportController extends Controller
     public function destroy(Report $report): RedirectResponse
     {
         Gate::authorize('delete', $report);
+
+        if ($report->photo_path) {
+            Storage::disk('public')->delete($report->photo_path);
+        }
 
         $report->delete();
 
